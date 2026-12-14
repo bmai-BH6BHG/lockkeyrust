@@ -1,10 +1,10 @@
-# KeyLockr
+# lockkeyrust
 
 > 在 Windows 上锁定笔记本内置键盘，保留外接键盘与触摸板 —— 一个常驻系统托盘的小工具。
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-KeyLockr 通过 Windows PnP 接口临时移除内置键盘设备，使其立即停止输入，而 USB / 蓝牙外接键盘和触摸板完全不受影响。适合把笔记本当作主机、外接键盘使用，或临时需要"禁用内置键盘"的场景。解锁时重新扫描设备即可恢复，无需重启。
+lockkeyrust 通过 Windows PnP 接口临时移除内置键盘设备，使其立即停止输入，而 USB / 蓝牙外接键盘和触摸板完全不受影响。适合把笔记本当作主机、外接键盘使用，或临时需要"禁用内置键盘"的场景。解锁时重新扫描设备即可恢复，无需重启。
 
 本项目使用 **Rust** 编写，只依赖 Win32 API，编译产物为单个自包含的 `.exe`，无需 .NET 或额外运行库。
 
@@ -50,7 +50,7 @@ KeyLockr 的锁定策略按优先级尝试：
 
 ## 配置
 
-配置文件位于 `%APPDATA%\KeyLockr\config.json`，首次通过托盘"打开配置文件"会自动生成。示例：
+配置文件位于 `%APPDATA%\lockkeyrust\config.json`，首次通过托盘"打开配置文件"会自动生成。示例：
 
 ```json
 {
