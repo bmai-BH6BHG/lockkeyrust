@@ -39,7 +39,7 @@ lockkeyrust 的锁定策略按优先级尝试：
 
 ## 下载与使用
 
-1. 从 Releases 下载 `lockkeyrust.exe`（或自行编译，见下文）。
+1. 从 Releases 下载 `lockkeyrust-tray.exe`（或自行编译，见下文）。
 2. 双击运行。程序需要管理员权限，非管理员启动时会自动弹出 UAC 提权。
 3. 右下角出现托盘图标后：
    - **左键单击**：切换锁定 / 解锁；
@@ -89,6 +89,19 @@ lockkeyrust 的锁定策略按优先级尝试：
 - 把完整实例 ID 加入 `internalDeviceInstanceIds`；或
 - 把硬件 ID 前缀加入 `internalHardwareIdPrefixes`。
 
+## 命令行（诊断）
+
+除托盘外，工程还提供命令行二进制用于诊断与脚本调用：
+
+```bash
+lockkeyrust status        # 查看当前锁定状态
+lockkeyrust debug         # 列出所有键盘设备、总线、内置判定与位置路径
+lockkeyrust lock          # 锁定内置键盘（需管理员）
+lockkeyrust lock --force  # 跳过外接键盘检查强制锁定
+lockkeyrust unlock        # 解锁（需管理员）
+```
+
+退出码：`0` 成功；`2` 缺少外接键盘；`4` 需要管理员；`5` 设备操作失败；`7` 需要重启。
 
 ## 从源码构建
 
@@ -101,7 +114,8 @@ cargo build --release --target x86_64-pc-windows-gnu
 
 产物位于 `target/x86_64-pc-windows-gnu/release/`：
 
-- `lockkeyrust.exe` —— 托盘程序（窗口子系统，无控制台）
+- `lockkeyrust-tray.exe` —— 托盘程序（窗口子系统，无控制台）
+- `lockkeyrust.exe` —— 命令行诊断工具
 
 > 本项目使用 GNU 工具链时，`cfgmgr32` 的导入库可能缺失，因此代码在运行时从 `cfgmgr32.dll` 动态解析相关函数，无需额外链接配置。
 
@@ -123,7 +137,7 @@ src/
 ## 安全与恢复
 
 - 锁定 / 解锁设备需要管理员权限。
-- **恢复方式**：托盘右键"解锁内置键盘"；或运行 `keylockr unlock`（管理员）；或重启后由托盘按配置处理。
+- **恢复方式**：托盘右键"解锁内置键盘"；或运行 `lockkeyrust unlock`（管理员）；或重启后由托盘按配置处理。
 - 若担心锁死后无法输入，请保持"外接键盘保护"开启（默认开启），并确保身边有可用外接键盘或触摸板。
 - 本工具只移除键盘设备，不修改系统文件、不动文件关联、不写入自启动注册表项（开机自启使用计划任务，可在托盘菜单一键关闭）。
 
