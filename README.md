@@ -27,7 +27,7 @@ Windows 笔记本的内置键盘通常有两种接入方式：
 1. **PS/2 / ACPI 键盘**（如 `ACPI\PNP0303`）：可通过 PnP 禁用。
 2. **内部 USB 复合设备**（部分品牌，如 ITE 控制器）：PnP 禁用会被固件拒绝，`ConfigFlags` 注册表修改也会被系统重置。
 
-KeyLockr 的锁定策略按优先级尝试：
+lockkeyrust 的锁定策略按优先级尝试：
 
 - 对内部 USB 复合设备，调用 `pnputil /remove-device <实例ID>` **立即移除**；
 - 对其他节点回退到 SetupAPI 的 `DIF_PROPERTYCHANGE` **PnP 禁用**；
@@ -39,7 +39,7 @@ KeyLockr 的锁定策略按优先级尝试：
 
 ## 下载与使用
 
-1. 从 Releases 下载 `keylockr-tray.exe`（或自行编译，见下文）。
+1. 从 Releases 下载 `lockkeyrust.exe`（或自行编译，见下文）。
 2. 双击运行。程序需要管理员权限，非管理员启动时会自动弹出 UAC 提权。
 3. 右下角出现托盘图标后：
    - **左键单击**：切换锁定 / 解锁；
@@ -89,19 +89,6 @@ KeyLockr 的锁定策略按优先级尝试：
 - 把完整实例 ID 加入 `internalDeviceInstanceIds`；或
 - 把硬件 ID 前缀加入 `internalHardwareIdPrefixes`。
 
-## 命令行（诊断）
-
-除托盘外，工程还提供命令行二进制用于诊断与脚本调用：
-
-```bash
-keylockr status        # 查看当前锁定状态
-keylockr debug         # 列出所有键盘设备、总线、内置判定与位置路径
-keylockr lock          # 锁定内置键盘（需管理员）
-keylockr lock --force  # 跳过外接键盘检查强制锁定
-keylockr unlock        # 解锁（需管理员）
-```
-
-退出码：`0` 成功；`2` 缺少外接键盘；`4` 需要管理员；`5` 设备操作失败；`7` 需要重启。
 
 ## 从源码构建
 
@@ -114,8 +101,7 @@ cargo build --release --target x86_64-pc-windows-gnu
 
 产物位于 `target/x86_64-pc-windows-gnu/release/`：
 
-- `keylockr-tray.exe` —— 托盘程序（窗口子系统，无控制台）
-- `keylockr.exe` —— 命令行诊断工具
+- `lockkeyrust.exe` —— 托盘程序（窗口子系统，无控制台）
 
 > 本项目使用 GNU 工具链时，`cfgmgr32` 的导入库可能缺失，因此代码在运行时从 `cfgmgr32.dll` 动态解析相关函数，无需额外链接配置。
 
